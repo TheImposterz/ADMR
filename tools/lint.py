@@ -3,6 +3,11 @@
 import glob, json, os, re, sys
 
 FILES = ["INTERACTIVE-MAP.canvas", "ANNEXE.canvas"] + sorted(glob.glob("ATTACKS/*.canvas"))
+# A result label takes the colour of the section it leads to (legend: ANNEXE.canvas)
+LABEL_COLOURS = {
+    "DOMAIN ADMIN": {"1"}, "LOCAL ADMIN": {"#e179dd", "#e178e1"}, "CREDENTIALS FOUND": {"4"},
+    "DCSYNC": {"#324bff", "#1438ff", "6"}, "LATERAL MOVE": {"6", "#96826e"}, "RELAY": {"3"},
+}
 BUILTIN = {"i", "_", "true", "True"}
 errors = []
 
@@ -26,6 +31,9 @@ for f in FILES:
             errors.append(f"{f}: missing file {n['file']}")
         text = n.get("text", "")
         title = text.strip().split("\n")[0][:50]
+        allowed = LABEL_COLOURS.get(text.strip().lstrip("# "))
+        if f != "ANNEXE.canvas" and n.get("height", 999) <= 100 and allowed and n.get("color") not in allowed:
+            errors.append(f"{f}: '{title}' has colour {n.get('color')}, expected one of {sorted(allowed)}")
         if text.count("```") % 2:
             errors.append(f"{f}: unclosed code block in '{title}'")
         for block in re.findall(r"```\w*\n(.*?)```", text, re.S):

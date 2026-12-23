@@ -6,7 +6,7 @@ Start from the template in `ANNEXE.canvas`. Each attack node has:
 2. **Theory** links and **Tools** links.
 3. A `shell` block. Start each command with the emoji of its tool.
 4. A **Detection** line: what a defender can see.
-5. Its place in the flow: hub → technique → result label → destination canvas. Arrows in the main map take the colour of their destination.
+5. Its place in the flow: hub → technique → result label → destination canvas. A result label and its arrows take the colour of the section they lead to (legend in `ANNEXE.canvas`); add a legend entry for any new section.
 
 ## Commands
 - Write `"$variable"` in double quotes, never `<placeholder>`. Reuse the names in `env.sh.example`.

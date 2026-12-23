@@ -17,8 +17,8 @@
 		{"id":"a90cec33f9451d45","type":"file","file":"ATTACKS/LATERAL MOVE.canvas","x":1520,"y":1856,"width":920,"height":600,"color":"6"},
 		{"id":"62b74f986b0aeb1b","type":"text","text":"# Certsync (dump NT hashes with the CA key)\n\n>[!info] Theory\n>- https://hideandsec.sh/books/cheatsheets-82c/page/active-directory/\n\n>[!example] Tools\n>- [certsync](https://github.com/zblurx/certsync)\n\n```shell\n⚪ certsync -u \"$user\" -p \"$password\" -d \"$domain\" -dc-ip \"$dc_ip\"\n```\n\n>[!tip] Detection\n>- CA private key export, many PKINIT authentications","x":-320,"y":2000,"width":920,"height":436},
 		{"id":"7609ec760897d0a7","type":"text","text":"# HASH  FOUND (NT)","x":740,"y":2178,"width":322,"height":50,"color":"2"},
-		{"id":"69bef7e41ba771fc","type":"group","x":1440,"y":2734,"width":1080,"height":760,"label":"HYBRID ENTRA ID","color":"#d4a017"},
-		{"id":"4ef0f95bd73548d5","type":"file","file":"ATTACKS/HYBRID ENTRA ID.canvas","x":1520,"y":2814,"width":920,"height":600,"color":"#d4a017"}
+		{"id":"69bef7e41ba771fc","type":"group","x":1440,"y":2734,"width":1080,"height":760,"label":"HYBRID ENTRA ID","color":"#2f4f4f"},
+		{"id":"4ef0f95bd73548d5","type":"file","file":"ATTACKS/HYBRID ENTRA ID.canvas","x":1520,"y":2814,"width":920,"height":600,"color":"#2f4f4f"}
 	],
 	"edges":[
 		{"id":"29adcf6934418b38","fromNode":"8c974d742ad27c5e","fromSide":"right","toNode":"1749a8f38bc37882","toSide":"left"},
@@ -32,6 +32,6 @@
 		{"id":"c29b8bd419502649","fromNode":"44159b5c16e62f83","fromSide":"right","toNode":"a3216d4228f82579","toSide":"left"},
 		{"id":"1ac5221e9b54f1f3","fromNode":"d28e57e65e22f8d7","fromSide":"right","toNode":"62b74f986b0aeb1b","toSide":"left"},
 		{"id":"b2062ec788955fce","fromNode":"62b74f986b0aeb1b","fromSide":"right","toNode":"7609ec760897d0a7","toSide":"left"},
-		{"id":"8832cb43813b48f6","fromNode":"1749a8f38bc37882","fromSide":"right","toNode":"4ef0f95bd73548d5","toSide":"left","color":"#d4a017"}
+		{"id":"8832cb43813b48f6","fromNode":"1749a8f38bc37882","fromSide":"right","toNode":"4ef0f95bd73548d5","toSide":"left","color":"#2f4f4f"}
 	]
 }
