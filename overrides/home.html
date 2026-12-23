@@ -87,6 +87,12 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.02em}
 .cmd{position:relative;background:#07090e;border:1px solid var(--line);border-radius:.7rem;padding:1rem 5.5rem 1rem 1rem;margin-bottom:.7rem;font-size:.84rem;white-space:pre-wrap;word-break:break-all}
 .cmd mark{background:none;color:var(--c1);font-weight:700}
 .copy{position:absolute;top:.6rem;right:.6rem;padding:.25rem .7rem;font-size:.75rem}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;transition:transform .2s}
+.zoom:hover{transform:scale(1.012)}
+#viewer{position:fixed;inset:0;z-index:20;background:rgba(5,7,11,.97);overflow:hidden;cursor:grab;touch-action:none}
+#viewer[hidden]{display:none}
+#viewer img{position:absolute;top:0;left:0;transform-origin:0 0;user-select:none;max-width:none}
+#viewer .close{position:absolute;top:1rem;right:1rem;z-index:1}
 .shot{width:100%;border-radius:.9rem;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5);display:block}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem;font-size:.9rem}
@@ -100,7 +106,7 @@ footer a{color:var(--text);border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
-<nav><b>ADMR</b><a href="#explore">The map</a><a href="#fill">Try it</a><a href="#plugin">Plugin</a><a href="https://github.com/TheImposterz/ADMR">GitHub</a></nav>
+<nav><b>ADMR</b><a href="#real">The map</a><a href="#explore">Explore</a><a href="#fill">Try it</a><a href="#plugin">Plugin</a><a href="https://github.com/TheImposterz/ADMR">GitHub</a></nav>
 
 <header><canvas id="net"></canvas><div class="wrap hero">
 <div>
@@ -113,6 +119,15 @@ footer a{color:var(--text);border-bottom:1px solid var(--line)}
 </div></header>
 
 <main class="wrap">
+<section id="real">
+<h2>The whole map</h2>
+<p class="sub">Every section and every arrow, as it looks in Obsidian. Click to open it full screen, scroll to zoom, drag to move.</p>
+<button class="zoom" type="button" aria-label="Open the map full screen"><img class="shot" src="assets/img/cover.png" alt="The full ADMR attack map in Obsidian"></button>
+</section>
+<div id="viewer" hidden role="dialog" aria-label="Map viewer">
+<button class="btn close" type="button">Close (Esc)</button>
+<img data-src="assets/img/map-large.webp" alt="The full ADMR attack map, zoomable" draggable="false">
+</div>
 <section id="explore">
 <h2>What do you have?</h2>
 <p class="sub">Choose a starting point or click any box. Lit arrows show where you can go next.</p>
@@ -350,6 +365,39 @@ function fill() {
 }
 document.querySelectorAll(".fields input").forEach((i) => (i.oninput = fill));
 fill();
+
+/* full screen map: wheel or pinch to zoom, drag to move */
+const viewer = $("#viewer"), big = viewer.querySelector("img"), pointers = new Map();
+let scale = 1, fit = 1, px = 0, py = 0;
+const place = () => (big.style.transform = `translate(${px}px,${py}px) scale(${scale})`);
+const zoomAt = (x, y, factor) => {
+  const to = Math.min(Math.max(scale * factor, fit), fit * 8);
+  px = x - (x - px) * to / scale; py = y - (y - py) * to / scale; scale = to; place();
+};
+const open = () => {
+  viewer.hidden = false; document.body.style.overflow = "hidden";
+  // the large image is only downloaded when someone opens the viewer
+  if (!big.src) { big.onload = open; big.src = big.dataset.src; return; }
+  if (!big.complete) return;
+  fit = scale = Math.min(innerWidth / big.naturalWidth, innerHeight / big.naturalHeight);
+  px = (innerWidth - big.naturalWidth * scale) / 2; py = (innerHeight - big.naturalHeight * scale) / 2; place();
+};
+const close = () => { big.onload = null; viewer.hidden = true; document.body.style.overflow = ""; pointers.clear(); };
+$(".zoom").onclick = open;
+viewer.querySelector(".close").onclick = close;
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !viewer.hidden) close(); });
+viewer.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+viewer.onpointerdown = (e) => { if (e.target.closest(".close")) return; viewer.setPointerCapture(e.pointerId); pointers.set(e.pointerId, e); };
+viewer.onpointerup = viewer.onpointercancel = (e) => pointers.delete(e.pointerId);
+viewer.onpointermove = (e) => {
+  const last = pointers.get(e.pointerId);
+  if (!last) return;
+  const other = [...pointers.values()].find((p) => p.pointerId !== e.pointerId);
+  pointers.set(e.pointerId, e);
+  if (other) zoomAt((e.clientX + other.clientX) / 2, (e.clientY + other.clientY) / 2,
+    Math.hypot(e.clientX - other.clientX, e.clientY - other.clientY) / Math.hypot(last.clientX - other.clientX, last.clientY - other.clientY));
+  else { px += e.clientX - last.clientX; py += e.clientY - last.clientY; place(); }
+};
 
 /* reveal on scroll */
 const seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("seen")), { threshold: 0.08 });
