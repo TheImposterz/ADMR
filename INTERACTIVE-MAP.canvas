@@ -117,9 +117,16 @@
 		{"id":"08402df997666288","type":"text","text":"# VULNERABLE HOST FOUND","x":60,"y":-1328,"width":449,"height":56,"color":"5"},
 		{"id":"39e17383c9de3948","type":"text","text":"# Zone transfer\n>[!info] Theory\n>- https://www.thehacker.recipes/infra/protocols/dns#zone-transfers\n\n>[!example] Tools\n>[Dig](https://linux.die.net/man/1/dig)\n\n```shell\n⚪ dig axfr \"$domain\" @\"$dns_server\"\n```\n","x":-1060,"y":-500,"width":1001,"height":400},
 		{"id":"82aa84c2dd769310","type":"text","text":"# Scan network\n>[!info] Theory\n>- https://www.thehacker.recipes/ad/recon/port-scanning\n\n>[!example] Tools\n>- [Netexec ](https://github.com/Pennyw0rth/NetExec)\n>- [Nmap](https://github.com/nmap/nmap)\n>- [Nbtscan](https://github.com/resurrecting-open-source-projects/nbtscan)\n\n\n```shell\n# ping sweep\n⚪ for i in {1..254} ;do (ping -c 1 \"${subnet}.$i\" | grep \"bytes from\" &) ;done\n# nbns scan\n⚪ nbtscan \"$network_range\"\n# enumerate smb hosts\n🕷️ nxc smb \"$network_range\"\n# quick scan\n⚪ nmap -sS -sV -Pn \"$target_ip\" -oA 'quick_tcp.scan'\n# full scan\n⚪ nmap -sS -p- -sVC -Pn \"$target_ip\" -oA 'full_nmap_tcp.scan'\n```","x":-1060,"y":-1620,"width":1001,"height":641},
-		{"id":"3d2d04db01e88d9c","type":"group","x":-1760,"y":3720,"width":1900,"height":760,"label":"SCCM & HYBRID","color":"5"},
-		{"id":"7d4b1663a9f5d36b","type":"file","file":"ATTACKS/SCCM ABUSE.canvas","x":-1700,"y":3800,"width":860,"height":620},
-		{"id":"964167248359bd40","type":"file","file":"ATTACKS/HYBRID ENTRA ID.canvas","x":-780,"y":3800,"width":860,"height":620}
+		{"id":"08bc39e7375720df","type":"group","x":2160,"y":3000,"width":1080,"height":760,"label":"SCCM ABUSE","color":"#00a5a5"},
+		{"id":"ad60d649f1a2ff7e","type":"file","file":"ATTACKS/SCCM ABUSE.canvas","x":2240,"y":3080,"width":920,"height":600,"color":"#00a5a5"},
+		{"id":"8edb74891fbf41bc","type":"group","x":6320,"y":2100,"width":1080,"height":760,"label":"HYBRID ENTRA ID","color":"#d4a017"},
+		{"id":"47a7558025f7c5c2","type":"file","file":"ATTACKS/HYBRID ENTRA ID.canvas","x":6400,"y":2180,"width":920,"height":600,"color":"#d4a017"},
+		{"id":"27f13046cdd447da","type":"text","text":"","x":2375,"y":2855,"width":50,"height":50,"color":"#00a5a5"},
+		{"id":"6a7006177cabeddc","type":"text","text":"","x":2675,"y":3875,"width":50,"height":50,"color":"1"},
+		{"id":"02474c44e6100268","type":"text","text":"","x":6155,"y":3875,"width":50,"height":50,"color":"1"},
+		{"id":"1f414e652a516917","type":"text","text":"","x":6155,"y":615,"width":50,"height":50,"color":"1"},
+		{"id":"556502942bbd081b","type":"text","text":"","x":6235,"y":775,"width":50,"height":50,"color":"#d4a017"},
+		{"id":"d06dbe3dd19398d6","type":"text","text":"","x":6235,"y":2455,"width":50,"height":50,"color":"#d4a017"}
 	],
 	"edges":[
 		{"id":"91fd5f1e7c18b297","fromNode":"9030ebd8ea8a8f4f","fromSide":"right","toNode":"e0c3d89f591cd35b","toSide":"left","color":"5"},
@@ -256,6 +263,15 @@
 		{"id":"ca640a929ee77a4c","fromNode":"2e3208a263a8b366","fromSide":"bottom","toNode":"9ae2a35700689a8b","toSide":"top","color":"#324bff"},
 		{"id":"e9a13c3d514e73d6","fromNode":"9ae2a35700689a8b","fromSide":"bottom","toNode":"60f66074175049bf","toSide":"top","color":"#324bff"},
 		{"id":"8f1b0af3bcab090b","fromNode":"3bb5cea69d1fa14e","fromSide":"right","toNode":"74224e0984cf79d6","toSide":"left"},
-		{"id":"2242bb61c9a439ed","fromNode":"3fd4b12daec35e0a","fromSide":"right","toNode":"3bb5cea69d1fa14e","toSide":"left"}
+		{"id":"2242bb61c9a439ed","fromNode":"3fd4b12daec35e0a","fromSide":"right","toNode":"3bb5cea69d1fa14e","toSide":"left"},
+		{"id":"d0e1dc220ff6a93b","fromNode":"73328bfb247eceea","fromSide":"bottom","toNode":"27f13046cdd447da","toSide":"top","color":"#00a5a5"},
+		{"id":"cfe99adeb29eb3c1","fromNode":"27f13046cdd447da","fromSide":"bottom","toNode":"ad60d649f1a2ff7e","toSide":"top","color":"#00a5a5"},
+		{"id":"bb82398625e33931","fromNode":"ad60d649f1a2ff7e","fromSide":"bottom","toNode":"6a7006177cabeddc","toSide":"top","color":"1"},
+		{"id":"d8a58010190b87c9","fromNode":"6a7006177cabeddc","fromSide":"right","toNode":"02474c44e6100268","toSide":"left","color":"1"},
+		{"id":"62ef64cd0989a20b","fromNode":"02474c44e6100268","fromSide":"top","toNode":"1f414e652a516917","toSide":"bottom","color":"1"},
+		{"id":"1cbb2efe7845912b","fromNode":"1f414e652a516917","fromSide":"left","toNode":"84b0637d9128a84f","toSide":"right","color":"1"},
+		{"id":"b8c49851d6ed6fb4","fromNode":"84b0637d9128a84f","fromSide":"right","toNode":"556502942bbd081b","toSide":"left","color":"#d4a017"},
+		{"id":"77e7dac7f8530fd3","fromNode":"556502942bbd081b","fromSide":"bottom","toNode":"d06dbe3dd19398d6","toSide":"top","color":"#d4a017"},
+		{"id":"f72b8b7b8d5a97ee","fromNode":"d06dbe3dd19398d6","fromSide":"right","toNode":"47a7558025f7c5c2","toSide":"left","color":"#d4a017"}
 	]
 }
