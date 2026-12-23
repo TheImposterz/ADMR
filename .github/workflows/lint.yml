@@ -6,3 +6,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/lint.py
+      - run: sudo apt-get install -y zsh
+      - run: node obsidian-plugin/test.js
