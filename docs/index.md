@@ -27,6 +27,10 @@ Built from the field, inspired by the **OCD mindmap** and **Hacker Recipes**, AD
 # Clone
 git clone https://github.com/TheImposterz/ADMR.git
 cd ADMR
+
+# Set your variables once
+cp env.sh.example env.sh   # fill it in
+source env.sh
 ```
 
 1. Clone the repo and **open it as an Obsidian vault**.
@@ -35,6 +39,19 @@ cd ADMR
 4. Extend with your **own recipes** as you learn.
 
 > Need the doc site? This page is the entire documentation (one-page). Deploy with GitHub Pages.
+
+---
+
+## 🔣 Variables
+
+Commands use shell variables such as `$domain`, `$user` and `$dc_ip`, so you fill them in once and paste commands as they are.
+
+| Commands | Setup |
+|---|---|
+| ⚪ 🟣 🕷️ (bash / zsh) | `cp env.sh.example env.sh`, fill it in, `source env.sh` |
+| 🔵 ⚫ (PowerShell) | copy `env.ps1.example` to `env.ps1`, fill it in, `. .\env.ps1` |
+
+Run the ⚫ commands from PowerShell: classic `cmd.exe` does not expand `$variable`. The filled-in files are git-ignored because they hold credentials.
 
 ---
 
@@ -63,6 +80,10 @@ cd ADMR
 * 🛡️ **PERMISSIONS ABUSE**
 * 📌 **PERSISTENCE**
 * 🤝 **TRUST ABUSE**
+* 🗄️ **SCCM ABUSE**
+* ☁️ **HYBRID ENTRA ID** (work in progress)
+
+A result label and its arrows take the colour of the section they lead to. The legend is in `ANNEXE.canvas`.
 
 Each node contains:
 
@@ -94,6 +115,7 @@ We welcome PRs and issues:
 
 * Add techniques, fix typos, improve structure, or add links
 * Propose refactors to keep the mindmap practical
+* Follow [CONTRIBUTING.md](https://github.com/TheImposterz/ADMR/blob/main/CONTRIBUTING.md) and run `python3 tools/lint.py` before a PR
 * Use feature branches (`feat/...`) and write clear commit messages (conventional commits please)
 
 **Open a PR:** [https://github.com/TheImposterz/ADMR/pulls](https://github.com/TheImposterz/ADMR/pulls)
@@ -105,6 +127,10 @@ We welcome PRs and issues:
 
 * **Evariste Gwanulaga** ([@bl4ckarch](https://github.com/bl4ckarch))
 * **Amine B.** ([@gr0bot](https://github.com/gr0bot))
+
+### Contributors
+
+* **[@Macbucheron1](https://github.com/Macbucheron1)** — ADCS ESC16
 
 ---
 
@@ -119,4 +145,5 @@ Use, modify, and share — please credit the authors.
 
 * **[Orange Cyberdefense — OCD Mindmaps](https://github.com/Orange-Cyberdefense/ocd-mindmaps)**
 * **[Hacker Recipes](https://www.thehacker.recipes/)**
+* **[HideAndSec](https://hideandsec.sh/books/cheatsheets-82c/page/active-directory/)** by @BlWasp_ — checklist for the 2026 additions
 * **[Ecole 2600](https://www.2600.eu/)**

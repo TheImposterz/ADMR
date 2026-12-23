@@ -4,7 +4,7 @@ site_author: theimposterz
 site_url: https://theimposterz.org/ADMR/   # ← CHANGÉ ICI
 repo_url: https://github.com/theimposterz/ADMR
 repo_name: theimposterz/ADMR
-copyright: © 2025 theimposterz
+copyright: © 2025-2026 theimposterz
 
 nav:
   - Home: index.md
