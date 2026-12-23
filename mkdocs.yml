@@ -56,10 +56,6 @@ plugins:
       enable_creation_date: true
       type: date
 
-extra_css:
-  - styles/extra.css
-extra_javascript:
-  - js/extra.js
 
 markdown_extensions:
   - admonition
