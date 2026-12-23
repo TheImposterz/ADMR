@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"9b96c2d2b57ee349","type":"group","x":-6720,"y":4000,"width":1020,"height":930,"label":"COLOR SCHEME"},
+		{"id":"9b96c2d2b57ee349","type":"group","x":-6720,"y":4000,"width":1020,"height":1070,"label":"COLOR SCHEME"},
 		{"id":"1f8ca7fdd2a4cb17","type":"text","text":"# Attack Name\n\n## Subattack\n\n>[!info] Theory\n>-\n>-\n>-\n\n>[!example] Tools\n>-\n>-\n>-\n\n```shell\n#Commands\n\n⚪ : Linux commands\n⚫ : CMD commands\n🔵 : Powershell commands\n🟣 : Impackets\n🔴 : Bloodhound \n🟡 : Powerview\n🕷️ : Netexec\nⓂ️ : Metasploit\n\n```","x":-6720,"y":3154,"width":1020,"height":751},
 		{"id":"a447c43643fe1c92","type":"text","text":"# ATTACKS TEMPLATE","x":-6390,"y":3040,"width":360,"height":60},
 		{"id":"28b29390c2d6dec8","type":"text","text":"# 🔥: Quick wins \n# 💥 : CVE\n# 🚨 : Can break things\n\n# 🛠️ : Work in progress","x":-5620,"y":3154,"width":400,"height":246},
@@ -34,7 +34,11 @@
 		{"id":"1b01c825c52e6c0d","type":"text","text":"# TRUST ABUSE","x":-6700,"y":4800,"width":520,"height":50,"color":"#96826e"},
 		{"id":"e2763b778e09c459","type":"text","text":"Beige (150 - 130 - 110)","x":-6020,"y":4800,"width":300,"height":50},
 		{"id":"57395da2135db8da","type":"text","text":"# PERSISTANCE","x":-6700,"y":4860,"width":520,"height":50,"color":"#a5e178"},
-		{"id":"e8558abd954d2033","type":"text","text":"Mint (165 - 225 - 120)","x":-6020,"y":4860,"width":300,"height":50}
+		{"id":"e8558abd954d2033","type":"text","text":"Mint (165 - 225 - 120)","x":-6020,"y":4860,"width":300,"height":50},
+		{"id":"caf726d98eb025f2","type":"text","text":"# SCCM ABUSE","x":-6700,"y":4920,"width":520,"height":50,"color":"#808000"},
+		{"id":"b606654bb7af7697","type":"text","text":"Olive (128 - 128 - 0)","x":-6020,"y":4920,"width":300,"height":50},
+		{"id":"5ec621bcba8c65fd","type":"text","text":"# HYBRID ENTRA ID","x":-6700,"y":4980,"width":520,"height":50,"color":"#2f4f4f"},
+		{"id":"c576ea63946f79d1","type":"text","text":"Slate (47 - 79 - 79)","x":-6020,"y":4980,"width":300,"height":50}
 	],
 	"edges":[
 		{"id":"b750198e12a23be3","fromNode":"a1cc895e0444a61c","fromSide":"right","toNode":"ccca94082ff4e595","toSide":"left"},
