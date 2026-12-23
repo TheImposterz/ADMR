@@ -71,9 +71,25 @@ Each main node represents a **specific situation** during an engagement. For exa
 ## 💻 How to Use  
 - git clone the repo
 - Open the folder as Obsidian vault
+- Set your variables once (see [Variables](#variables))
 - Explore by context depending on your engagement progress
 - Review theory, commands, and tools
 - Modify or extend with your own findings
+
+## Variables
+Commands use shell variables such as `$domain`, `$user` and `$dc_ip`, so you set them once and paste commands as they are.
+
+| Shell | Setup |
+|---|---|
+| bash / zsh (⚪ 🟣 🕷️) | `cp env.sh.example env.sh`, fill it in, `source env.sh` |
+| PowerShell (🔵) | copy `env.ps1.example` to `env.ps1`, fill it in, `. .\env.ps1` |
+| CMD (⚫) | copy `env.cmd.example` to `env.cmd`, fill it in, run `env.cmd` |
+
+The filled-in files are git-ignored because they hold credentials. Metasploit, Cypher queries and payload strings keep `<...>` placeholders, since shell variables do not expand there.
+
+When adding a command, write `"$variable"` in double quotes, not `<placeholder>`.
+
+---
 
 ## 🔖 Emoji Code System
 ### Attack Types

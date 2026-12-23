@@ -1,2 +1,7 @@
 # Exclude .obsidian
 .obsidian/
+
+# Filled-in variable files (hold credentials)
+env.sh
+env.ps1
+env.cmd
