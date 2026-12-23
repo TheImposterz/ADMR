@@ -133,6 +133,10 @@ We welcome contributions! You can:
 - **Amine B.** ([@gr0bot](https://github.com/gr0bot))  
 - **Evariste Gwanulaga** ([@bl4ckarch](https://github.com/bl4ckarch))
 
+### Contributors
+
+- **[@Macbucheron1](https://github.com/Macbucheron1)** – ADCS ESC16
+
 ---
 
 ## 📄 License
