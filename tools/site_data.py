@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the data of the interactive map (website, /live/ page) from the canvases. Run from the repo root."""
+"""Build the data of the interactive map (website home page) from the canvases. Run from the repo root."""
 import collections, json, re
 
 PRESET = {"1": "#fb464c", "2": "#e9973f", "3": "#e0de71", "4": "#44cf6e", "5": "#53dfdd", "6": "#a882ff"}

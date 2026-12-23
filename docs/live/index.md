@@ -1,4 +1,4 @@
 ---
-title: ADMR, the live map
-template: live.html
+title: ADMR
+template: redirect.html
 ---

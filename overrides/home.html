@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADMR, the live Active Directory attack map</title>
+<title>ADMR, the interactive Active Directory attack map</title>
 <meta name="description" content="Explore Active Directory attack paths: pick what you have and follow the arrows to Domain Admin.">
-<link rel="icon" href="../assets/img/favicon.png">
-<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="canonical" href="{{ config.site_url }}">
+<meta property="og:title" content="ADMR, Active Directory Mindmap Recipes">
+<meta property="og:description" content="Explore Active Directory attack paths and follow the arrows to Domain Admin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ config.site_url }}">
+<meta property="og:image" content="{{ config.site_url }}assets/img/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <style>
 {% raw %}
 :root{--bg:#0b0e14;--panel:#121722;--line:#232b3a;--text:#e6ebf5;--soft:#8c97ab;--c1:#53dfdd;--c2:#a882ff;--c3:#e178e1}
@@ -134,7 +141,7 @@ footer a{color:var(--text);border-bottom:1px solid var(--line)}
 <section id="plugin" class="reveal">
 <h2>The same thing, inside Obsidian</h2>
 <p class="sub">The ADMR Variables plugin fills every card of the real map with your values.</p>
-<img class="shot" src="../assets/img/plugin.png" alt="The ADMR Variables plugin in Obsidian" loading="lazy">
+<img class="shot" src="assets/img/plugin.png" alt="The ADMR Variables plugin in Obsidian" loading="lazy">
 <div class="steps">
 <div class="step"><b>1. Clone</b><br><code>git clone https://github.com/TheImposterz/ADMR.git</code></div>
 <div class="step"><b>2. Install the plugin</b><br><code>./obsidian-plugin/install.sh</code></div>
@@ -146,7 +153,7 @@ footer a{color:var(--text);border-bottom:1px solid var(--line)}
 <footer><div class="wrap">
 <p>Built by <a href="https://github.com/bl4ckarch">@bl4ckarch</a> and <a href="https://github.com/gr0bot">@gr0bot</a>, with a contribution from <a href="https://github.com/Macbucheron1">@Macbucheron1</a>. GPLv3.</p>
 <p>Thanks to <a href="https://github.com/Orange-Cyberdefense/ocd-mindmaps">OCD mindmaps</a>, <a href="https://www.thehacker.recipes/">The Hacker Recipes</a>, <a href="https://hideandsec.sh/books/cheatsheets-82c/page/active-directory/">HideAndSec</a> and <a href="https://www.2600.eu/">Ecole 2600</a>.</p>
-<p>For security testing you have written permission to perform. <a href="../">Classic home page</a></p>
+<p>For security testing you have written permission to perform.</p>
 </div></footer>
 
 <script>
