@@ -14,7 +14,10 @@
 		{"id":"57ea4ba87b73dd64","type":"file","file":"INTERACTIVE-MAP.canvas","x":-2040,"y":1128,"width":920,"height":600},
 		{"id":"26c52adafd0f57f2","type":"file","file":"ATTACKS/GOT CREDENTIALS.canvas","x":1520,"y":189,"width":920,"height":600,"color":"4"},
 		{"id":"792215defce0efb3","type":"file","file":"ATTACKS/CRACKING HASH.canvas","x":1520,"y":1110,"width":920,"height":600,"color":"2"},
-		{"id":"a90cec33f9451d45","type":"file","file":"ATTACKS/LATERAL MOVE.canvas","x":1520,"y":2111,"width":920,"height":600,"color":"6"}
+		{"id":"a90cec33f9451d45","type":"file","file":"ATTACKS/LATERAL MOVE.canvas","x":1520,"y":2111,"width":920,"height":600,"color":"6"},
+		{"id":"e78089bf2dd8c24e","type":"group","x":-2120,"y":3189,"width":3380,"height":1024,"label":"NEW 2025-2026","color":"5"},
+		{"id":"62b74f986b0aeb1b","type":"text","text":"# Certsync (dump NT hashes with the CA key)\n\n>[!info] Theory\n>- https://hideandsec.sh/books/cheatsheets-82c/page/active-directory/\n\n>[!example] Tools\n>- [certsync](https://github.com/zblurx/certsync)\n\n```shell\n⚪ certsync -u \"$user\" -p \"$password\" -d \"$domain\" -dc-ip \"$dc_ip\"\n```\n\n>[!tip] Detection\n>- CA private key export, many PKINIT authentications\n\n*Added 2026-12-23, not yet tested in a lab*","x":-2080,"y":3389,"width":1000,"height":504},
+		{"id":"818a82096bd6b37d","type":"text","text":"# HASH FOUND (NT)","x":-1780,"y":3973,"width":400,"height":80,"color":"4"}
 	],
 	"edges":[
 		{"id":"29adcf6934418b38","fromNode":"8c974d742ad27c5e","fromSide":"right","toNode":"1749a8f38bc37882","toSide":"left"},
@@ -25,6 +28,7 @@
 		{"id":"046b5c6482a716ca","fromNode":"d28e57e65e22f8d7","fromSide":"right","toNode":"44159b5c16e62f83","toSide":"left"},
 		{"id":"c36cf9a178432833","fromNode":"6b64bbd07ba5047f","fromSide":"right","toNode":"b4177b33f10c3b51","toSide":"left"},
 		{"id":"7932369c3e4f0d5f","fromNode":"6b64bbd07ba5047f","fromSide":"right","toNode":"43177856fed7efc1","toSide":"left"},
-		{"id":"c29b8bd419502649","fromNode":"44159b5c16e62f83","fromSide":"right","toNode":"a3216d4228f82579","toSide":"left"}
+		{"id":"c29b8bd419502649","fromNode":"44159b5c16e62f83","fromSide":"right","toNode":"a3216d4228f82579","toSide":"left"},
+		{"id":"3b94d7a1c108c74d","fromNode":"62b74f986b0aeb1b","fromSide":"bottom","toNode":"818a82096bd6b37d","toSide":"top"}
 	]
 }

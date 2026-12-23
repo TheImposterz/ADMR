@@ -49,7 +49,9 @@
 		{"id":"00ec63f4dbb988a2","type":"text","text":"# trustlink","x":-1282,"y":5123,"width":250,"height":60},
 		{"id":"670e0a7e5fcc9089","type":"text","text":"# sp_linkedservers","x":-977,"y":5123,"width":340,"height":60},
 		{"id":"330721f80e2b473e","type":"text","text":"# use_link","x":-597,"y":5123,"width":180,"height":60},
-		{"id":"c7623ebcb8f177ed","type":"text","text":"# PARENT -> CHILD","x":-3600,"y":2000,"width":320,"height":50}
+		{"id":"c7623ebcb8f177ed","type":"text","text":"# PARENT -> CHILD","x":-3600,"y":2000,"width":320,"height":50},
+		{"id":"e1f731e766d1f3df","type":"group","x":-5840,"y":5760,"width":3380,"height":936,"label":"NEW 2025-2026","color":"5"},
+		{"id":"82e07b98837a8598","type":"text","text":"# PAM trust (bastion forest)\n\n>[!info] Theory\n>- https://www.thehacker.recipes/ad/movement/trusts/\n>- https://hideandsec.sh/books/cheatsheets-82c/page/active-directory/\n\n>[!example] Tools\n>- [ActiveDirectory module](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adtrust)\n\n```shell\n# A trustAttributes value of 1096 means PAM + external + forest transitive\n🔵 Get-ADTrust -Filter {(ForestTransitive -eq $True)}\n```\n\n>[!tip] Detection\n>- LDAP queries on trustedDomain objects\n\n*Added 2026-12-23, not yet tested in a lab*","x":-5800,"y":5960,"width":1000,"height":576}
 	],
 	"edges":[
 		{"id":"4fc094bcaeceda07","fromNode":"44adb0b642e76f4d","fromSide":"right","toNode":"de12538a2389e1b3","toSide":"left"},

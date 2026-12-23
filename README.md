@@ -57,7 +57,9 @@ Each main node represents a **specific situation** during an engagement. For exa
 - ❓ **NEED CREDENTIALS VULNS**  
 - 🛡️ **PERMISSIONS ABUSE**  
 - 📌 **PERSISTENCE**  
-- 🤝 **TRUST ABUSE**
+- 🤝 **TRUST ABUSE**  
+- 🗄️ **SCCM ABUSE**  
+- ☁️ **HYBRID ENTRA ID** (work in progress)
 
 
 ### 🔹 Each attack includes:  
@@ -112,6 +114,8 @@ When adding a command, write `"$variable"` in double quotes, not `<placeholder>`
 
 ## 🤝 Contributing
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) and run `python3 tools/lint.py` before a pull request.
+
 We welcome contributions! You can:
 
 - Add new attack techniques  
@@ -144,4 +148,5 @@ Big thanks to the following for their inspiration and contributions to the field
 
 - **[Orange Cyberdefense](https://github.com/Orange-Cyberdefense/ocd-mindmaps)** – for the original AD mindmap  
 - **[Hacker Recipes](https://www.thehacker.recipes/)** – for structuring practical attack workflows
+- **[HideAndSec](https://hideandsec.sh/books/cheatsheets-82c/page/active-directory/)** by @BlWasp_ – used as a checklist for the 2026 additions
 - **[Ecole 2600](https://www.2600.eu/)**
