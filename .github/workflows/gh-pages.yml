@@ -29,6 +29,8 @@ jobs:
           pip install mkdocs-material mkdocs-minify-plugin mkdocs-git-revision-date-localized-plugin
           # Optional sitemap support:
           # pip install mkdocs-sitemap
+      - name: Refresh the interactive map data
+        run: python3 tools/site_data.py
       - name: Build site
         run: mkdocs build
       - name: Upload artifact
