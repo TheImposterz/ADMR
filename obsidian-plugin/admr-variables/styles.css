@@ -1,0 +1,6 @@
+.admr-variables .admr-filter { width: 100%; margin-bottom: .5rem; }
+.admr-variables .admr-bar { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.admr-variables .admr-group summary { cursor: pointer; font-weight: 600; margin: .6rem 0 .3rem; }
+.admr-variables .admr-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .25rem; }
+.admr-variables .admr-row label { flex: 0 0 45%; font-family: var(--font-monospace); font-size: var(--font-ui-smaller); overflow: hidden; text-overflow: ellipsis; }
+.admr-variables .admr-row input { flex: 1; min-width: 0; }

@@ -1,0 +1,9 @@
+{
+  "id": "admr-variables",
+  "name": "ADMR Variables",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Fill $variables in the ADMR mindmap with your engagement values, without modifying any file of the map.",
+  "author": "TheImposterz",
+  "isDesktopOnly": false
+}

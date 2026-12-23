@@ -17,9 +17,11 @@
 
 .admr-shot img { width: 100%; margin-top: 1.6rem; border-radius: .8rem; box-shadow: 0 1rem 2.5rem rgba(0,0,0,.35); }
 
-/* input, action, output */
-.admr-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; }
-.admr-flow > div { padding: 1rem 1.1rem; border-radius: .6rem; background: var(--md-code-bg-color); }
+/* example attack path: one step per section colour */
+.admr-path { display: flex; flex-direction: column; gap: .7rem; }
+.admr-step { border-left: .3rem solid var(--c); padding: .1rem 0 .1rem 1.1rem; }
+.md-typeset .admr-step p { margin: .4em 0; }
+.md-typeset .admr-step pre { margin: .2em 0 .4em; }
 
 /* section cards, one colour per canvas (legend: ANNEXE.canvas) */
 .admr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .8rem; }

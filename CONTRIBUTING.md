@@ -16,4 +16,5 @@ Start from the template in `ANNEXE.canvas`. Each attack node has:
 ## Before a pull request
 ```bash
 python3 tools/lint.py
+node obsidian-plugin/test.js   # if you touched the plugin
 ```

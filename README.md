@@ -94,6 +94,11 @@ When adding a command, write `"$variable"` in double quotes, not `<placeholder>`
 
 ---
 
+## Values inside the map (Obsidian plugin)
+Run `./obsidian-plugin/install.sh`, enable **ADMR Variables** in Settings, Community plugins, then click the `(x)` icon and type your values. The cards show the filled commands and the copy button copies them. Canvas files are not modified, and values are stored in the git-ignored `env.sh`.
+
+---
+
 ## 🔖 Emoji Code System
 ### Attack Types
 - 🔥 Quick wins – Easy, fast, low-noise attacks
