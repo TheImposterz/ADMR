@@ -82,8 +82,9 @@ Commands use shell variables such as `$domain`, `$user` and `$dc_ip`, so you set
 | Shell | Setup |
 |---|---|
 | bash / zsh (⚪ 🟣 🕷️) | `cp env.sh.example env.sh`, fill it in, `source env.sh` |
-| PowerShell (🔵) | copy `env.ps1.example` to `env.ps1`, fill it in, `. .\env.ps1` |
-| CMD (⚫) | copy `env.cmd.example` to `env.cmd`, fill it in, run `env.cmd` |
+| PowerShell (🔵 ⚫) | copy `env.ps1.example` to `env.ps1`, fill it in, `. .\env.ps1` |
+
+Run the ⚫ commands from a PowerShell prompt: classic `cmd.exe` does not expand `$variable`.
 
 The filled-in files are git-ignored because they hold credentials. Metasploit, Cypher queries and payload strings keep `<...>` placeholders, since shell variables do not expand there.
 
